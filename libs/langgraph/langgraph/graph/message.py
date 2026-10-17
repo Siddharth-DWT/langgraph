@@ -212,7 +212,11 @@ def add_messages(
         for m in left:
             if m.id is None:
                 m.id = str(uuid.uuid4())
-        return right[remove_all_idx + 1 :]
+        # Drop the existing history and anything before the marker, then merge
+        # what follows it like any other update: by id, with removals and
+        # formatting applied.
+        left = []
+        right = right[remove_all_idx + 1 :]
 
     # merge
     merged = left.copy()
